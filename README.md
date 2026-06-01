@@ -26,6 +26,14 @@ Run the baseline comparison:
 python -m src.experiments.run_baselines --num_rounds 200 --num_seeds 20 --output results/baselines.csv
 ```
 
+Save per-round baseline trajectories while running the comparison:
+
+```bash
+python -m src.experiments.run_baselines --num_rounds 200 --num_seeds 20 --output results/baselines.csv --save-trajectories
+```
+
+Trajectory CSVs are written to `results/trajectories/` with one file per policy and seed. For GRPO-style runs, the trajectory includes the chosen candidate and best group-relative advantage for each decision.
+
 Run the rollout-candidate K sweep:
 
 ```bash
@@ -38,7 +46,15 @@ Run the peer-population sensitivity sweep:
 python -m src.experiments.sweep_peer_population --num_rounds 200 --num_seeds 10 --output results/sweep_population.csv
 ```
 
+Summarize completed experiment CSVs:
+
+```bash
+python -m src.experiments.summarize_results
+```
+
 Plots are enabled by default and are written to `results/plots/`. Pass `--no-plot` to skip plot generation.
+
+Experiment CSVs include core performance metrics plus diagnostic columns for Agent X profit margin, demand-capture efficiency, average profit rank, and regret to the best peer.
 
 ## Repository Structure
 
@@ -53,6 +69,7 @@ src/algorithms/group_relative.py      Group-relative advantage utilities
 src/experiments/run_baselines.py      Baseline experiment CLI
 src/experiments/sweep_rollout_k.py    Candidate-count sweep CLI
 src/experiments/sweep_peer_population.py Peer-population sweep CLI
+src/experiments/summarize_results.py  Printed mean/std result summaries
 src/utils/plotting.py                 Matplotlib plotting helpers
 notes/decision_memo.md                Short research memo
 ```

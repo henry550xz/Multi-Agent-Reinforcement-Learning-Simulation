@@ -48,6 +48,10 @@ def run_k_sweep(
         "avg_price",
         "price_volatility",
         "market_share",
+        "profit_margin_avg",
+        "demand_capture_efficiency",
+        "relative_profit_rank",
+        "regret_to_best_peer",
         "runtime_seconds",
         "profit_per_second",
     ]

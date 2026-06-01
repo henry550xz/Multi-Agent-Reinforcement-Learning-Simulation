@@ -31,8 +31,12 @@ class GRPOStyleAgentX(Agent):
         candidates = self._generate_candidates(state)
         rewards = [self._evaluate_candidate(candidate, agent_id) for candidate in candidates]
         best_candidate, debug_info = select_best_candidate(candidates, rewards)
-        self.last_debug = debug_info
-        self.last_debug["candidates"] = candidates
+        self.last_debug = {
+            **debug_info,
+            "candidate_prices": candidates,
+            "candidates": candidates,
+            "chosen_candidate": best_candidate,
+        }
         return clamp_from_state(best_candidate, state)
 
     def _generate_candidates(self, state: dict) -> list[float]:

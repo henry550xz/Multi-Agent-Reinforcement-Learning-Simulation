@@ -39,6 +39,10 @@ def run_peer_population_sweep(
         "avg_price",
         "price_volatility",
         "market_share",
+        "profit_margin_avg",
+        "demand_capture_efficiency",
+        "relative_profit_rank",
+        "regret_to_best_peer",
         "runtime_seconds",
     ]
     write_rows(output, fieldnames, rows)
